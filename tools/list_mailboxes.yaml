@@ -1,0 +1,13 @@
+identity:
+  name: list_mailboxes
+  author: postyard
+  label:
+    en_US: "List mailboxes"
+description:
+  human:
+    en_US: "List the mailboxes this API key can reach."
+  llm: "List the mailboxes this connection can reach, with their IDs and addresses. Call it first: the other tools take a mailbox ID."
+parameters: []
+extra:
+  python:
+    source: tools/list_mailboxes.py

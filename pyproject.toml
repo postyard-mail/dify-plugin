@@ -1,0 +1,33 @@
+# For development only; Dify installs requirements.txt.
+[project]
+name = "postyard-dify-plugin"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["dify_plugin>=0.11.1,<0.12", "httpx>=0.28.1,<1"]
+
+[dependency-groups]
+dev = ["mypy==2.4.1", "pytest==9.2.0", "ruff==0.17.6", "types-PyYAML==6.0.12.20261122"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "UP", "W"]
+
+[tool.mypy]
+files = ["main.py", "utils", "tools", "provider", "tests"]
+explicit_package_bases = true
+mypy_path = "tests"
+strict = true
+warn_return_any = false
+# The SDK's base classes are not fully typed.
+disallow_untyped_calls = false
+disallow_subclassing_any = false
+
+[[tool.mypy.overrides]]
+module = ["dify_plugin.*"]
+ignore_missing_imports = true

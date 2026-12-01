@@ -1,0 +1,33 @@
+identity:
+  author: postyard
+  name: postyard
+  label:
+    en_US: Postyard
+  description:
+    en_US: Read mail, draft replies and, with a key that allows it, send from mailboxes on your own domains.
+  icon: icon.svg
+  tags:
+    - business
+    - productivity
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API key
+    placeholder:
+      en_US: py_live_...
+    help:
+      en_US: Create a key with the "Read and draft" preset, limited to the domains this app may use. Postyard then refuses every send with it.
+    url: https://app.postyard.dev/developer/api-keys
+tools:
+  - tools/list_mailboxes.yaml
+  - tools/list_conversations.yaml
+  - tools/get_conversation.yaml
+  - tools/create_draft.yaml
+  - tools/create_reply_draft.yaml
+  - tools/mark_handled.yaml
+  - tools/send_draft.yaml
+extra:
+  python:
+    source: provider/postyard.py

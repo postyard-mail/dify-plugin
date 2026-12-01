@@ -1,0 +1,16 @@
+tests/
+pyproject.toml
+uv.lock
+.gitignore
+.difyignore
+__pycache__/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.difypkg
+.env
+.env.*
+.git/
+.github/
+.DS_Store

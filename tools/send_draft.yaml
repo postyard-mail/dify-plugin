@@ -1,0 +1,31 @@
+identity:
+  name: send_draft
+  author: postyard
+  label:
+    en_US: "Send a draft"
+description:
+  human:
+    en_US: "Send an existing draft to its recipients. Needs an API key that may send; a Read and draft key is refused."
+  llm: "Send an existing draft to its recipients at once. This cannot be undone. Needs an API key with the mail.send permission: a Read and draft key is refused by Postyard, and then a person sends the draft from their mail app. Use it only when the user asked for this draft to be sent."
+parameters:
+  - name: draft_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Draft ID"
+    human_description:
+      en_US: "ID of the draft, from create_draft or create_reply_draft."
+    llm_description: "ID of the draft, from create_draft or create_reply_draft."
+  - name: idempotency_key
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Idempotency key"
+    human_description:
+      en_US: "Leave empty for a first attempt. After an attempt whose outcome is unknown, the key its error names: the draft is then never sent twice."
+    llm_description: "Leave empty for a first attempt. After an attempt whose outcome is unknown, the key its error names: the draft is then never sent twice."
+extra:
+  python:
+    source: tools/send_draft.py

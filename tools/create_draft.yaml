@@ -1,0 +1,67 @@
+identity:
+  name: create_draft
+  author: postyard
+  label:
+    en_US: "Create a draft"
+description:
+  human:
+    en_US: "Save a new email as a draft in a mailbox. Nothing is sent."
+  llm: "Save a new email as a draft in a mailbox, for a person to review and send from their mail app. Nothing is sent. To answer an email, use create_reply_draft instead."
+parameters:
+  - name: mailbox_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Mailbox ID"
+    human_description:
+      en_US: "ID of the mailbox the draft is written in."
+    llm_description: "ID of the mailbox the draft is written in."
+  - name: to
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "To"
+    human_description:
+      en_US: "Recipient addresses, separated by commas."
+    llm_description: "Recipient addresses, separated by commas."
+  - name: cc
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Cc"
+    human_description:
+      en_US: "Copy addresses, separated by commas."
+    llm_description: "Copy addresses, separated by commas."
+  - name: bcc
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Bcc"
+    human_description:
+      en_US: "Blind copy addresses, separated by commas."
+    llm_description: "Blind copy addresses, separated by commas."
+  - name: subject
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Subject"
+    human_description:
+      en_US: "Subject line."
+    llm_description: "Subject line."
+  - name: text
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Text"
+    human_description:
+      en_US: "Body as plain text."
+    llm_description: "Body as plain text."
+extra:
+  python:
+    source: tools/create_draft.py

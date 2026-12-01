@@ -1,0 +1,32 @@
+identity:
+  name: mark_handled
+  author: postyard
+  label:
+    en_US: "Mark as handled"
+description:
+  human:
+    en_US: "Mark a message as dealt with, so it drops out of lists. Never changes what is unread."
+  llm: "Mark one message as handled once it needs nothing more, so it drops out of lists. Never changes what is unread."
+parameters:
+  - name: message_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Message ID"
+    human_description:
+      en_US: "ID of the message."
+    llm_description: "ID of the message."
+  - name: handled
+    type: boolean
+    required: false
+    form: llm
+    label:
+      en_US: "Handled"
+    human_description:
+      en_US: "False removes the mark."
+    llm_description: "False removes the mark."
+    default: true
+extra:
+  python:
+    source: tools/mark_handled.py

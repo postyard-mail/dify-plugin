@@ -1,0 +1,41 @@
+identity:
+  name: create_reply_draft
+  author: postyard
+  label:
+    en_US: "Draft a reply"
+description:
+  human:
+    en_US: "Save a reply in the same thread as a draft. Nothing is sent."
+  llm: "Save a reply to one email as a draft in the same thread, for a person to review and send from their mail app. Recipients come from the original message. Nothing is sent."
+parameters:
+  - name: message_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Message ID"
+    human_description:
+      en_US: "ID of the message to answer, from the conversation."
+    llm_description: "ID of the message to answer, from the conversation."
+  - name: text
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Text"
+    human_description:
+      en_US: "Reply as plain text, without the quoted original."
+    llm_description: "Reply as plain text, without the quoted original."
+  - name: reply_all
+    type: boolean
+    required: false
+    form: llm
+    label:
+      en_US: "Reply to all"
+    human_description:
+      en_US: "Also address everyone else on the original message."
+    llm_description: "Also address everyone else on the original message."
+    default: false
+extra:
+  python:
+    source: tools/create_reply_draft.py
